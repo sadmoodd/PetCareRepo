@@ -26,6 +26,9 @@ func main() {
 	petRepo := &repository.PetRepository{DB: db}
 	petHandler := &handler.PetHandler{Repo: petRepo}
 
+	http.HandleFunc("/api/pets", petHandler.HandlePets) // без слеша
+	http.HandleFunc("/api/pets/", petHandler.HandlePet) // со слешем
+
 	http.HandleFunc("/api/health", handler.Health)
 	http.HandleFunc("/api/store-pet", petHandler.CreatePet)
 
