@@ -58,7 +58,7 @@ func (h *PetHandler) GetPets(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Conctent-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json")
 
 	pets, err := h.Repo.GetAll()
 	if err != nil {
@@ -78,7 +78,7 @@ func (h *PetHandler) GetOnePet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Conctent-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json")
 
 	idStr := strings.TrimPrefix(r.URL.Path, "/api/pets/")
 	id, err := strconv.ParseInt(idStr, 10, 64)
