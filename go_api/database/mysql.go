@@ -30,7 +30,7 @@ func NewMySQL() (*sql.DB, error) {
 		return nil, err
 	}
 
-	fmt.Println("--# Connect to MySQL is seccessed #--")
+	fmt.Println("[INFO] Connect to MySQL is seccessed!")
 
 	return db, nil
 }
